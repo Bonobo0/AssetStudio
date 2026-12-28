@@ -1,0 +1,4 @@
+/target/
+*.studio-tmp
+*.dSYM
+test-artifacts/

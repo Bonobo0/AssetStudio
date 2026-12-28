@@ -1,0 +1,36 @@
+[package]
+name = "game-assets-studio"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+description = "Standalone Rust/egui preview and editing workspace for local Unity projects"
+
+[features]
+default = ["native-audio"]
+native-audio = ["dep:cpal"]
+
+[dependencies]
+cpal = { version = "=0.18.2", default-features = false, optional = true }
+eframe = { version = "=0.33.3", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+image = { version = "0.25", default-features = false, features = ["png", "exr", "hdr"] }
+quick-xml = "=0.41.0"
+rfd = "0.15.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+ttf-parser = "0.25"
+walkdir = "2"
+
+[package.metadata.bundle]
+name = "Asset Studio"
+identifier = "com.bonobo0.asset-studio"
+icon = ["icons/AssetStudio.icns"]
+category = "public.app-category.developer-tools"
+short_description = "Standalone Rust/egui preview and editing workspace for local Unity projects"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+codegen-units = 1
